@@ -1,25 +1,25 @@
-import {BrowserRouter, Routes, Route, Link} from 'react-router-dom'
-import './create.jsx'
-import './delete.jsx'
-import './get.jsx'
-import './update.jsx'
+import { BrowserRouter as Router, Routes, Route } from 'react';
+import Navbar from './Navbar.jsx';
+// import Get from './components/crud/Get';
+// import Create from './components/crud/Create';
+// import Update from './components/crud/Update';
+// import Delete from './components/crud/Delete';
 
-function Nav () {
-  return (
-    <BrowserRouter>
-      <nav>
-        <Link to="/">Home</Link>
-        <Link to="/books">Books</Link>
-        <Link to="/about">About</Link>
-      </nav>   
-
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/books" element={<Books />} />
-        <Route path="/about" element={<About />} /> 
-      </Routes>
-    </BrowserRouter>
-  )
+function App() {
+    return (
+        <Router>
+            <Navbar />
+            
+            <div>
+                <Routes>
+                    <Route path="/" element={<Get />} />
+                    <Route path="/create" element={<Create />} />
+                    <Route path="/update" element={<Update />} />
+                    <Route path="/delete" element={<Delete />} />
+                </Routes>
+            </div>
+        </Router>
+    );
 }
 
-export default Nav 
+export default App;
